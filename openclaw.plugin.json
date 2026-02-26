@@ -1,0 +1,80 @@
+{
+  "id": "memory-hierarchical",
+  "kind": "memory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string"
+      },
+      "workerInterval": {
+        "type": "string"
+      },
+      "chunkTokens": {
+        "type": "integer",
+        "minimum": 100
+      },
+      "summaryTargetTokens": {
+        "type": "integer",
+        "minimum": 100
+      },
+      "mergeThreshold": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 10
+      },
+      "pruningBoundaryTokens": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "model": {
+        "type": "string"
+      },
+      "maxLevels": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      }
+    },
+    "required": []
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "API Key",
+      "sensitive": true,
+      "placeholder": "${ANTHROPIC_API_KEY}",
+      "help": "API key for the summarization model (or use ${ANTHROPIC_API_KEY})"
+    },
+    "workerInterval": {
+      "label": "Worker Interval",
+      "placeholder": "5m",
+      "help": "How often the background worker runs (e.g. 5m, 30s)"
+    },
+    "model": {
+      "label": "Model",
+      "placeholder": "anthropic/claude-sonnet-4-5-20250929",
+      "help": "Model to use for summarization"
+    },
+    "chunkTokens": {
+      "label": "Chunk Size (tokens)",
+      "advanced": true,
+      "help": "Minimum tokens in a chunk before summarization (default: 6000)"
+    },
+    "summaryTargetTokens": {
+      "label": "Summary Target (tokens)",
+      "advanced": true,
+      "help": "Target token count for summaries (default: 1000)"
+    },
+    "mergeThreshold": {
+      "label": "Merge Threshold",
+      "advanced": true,
+      "help": "Number of summaries before merging to next level (default: 6)"
+    },
+    "pruningBoundaryTokens": {
+      "label": "Pruning Boundary (tokens)",
+      "advanced": true,
+      "help": "Messages must be this many tokens behind current to be eligible (default: 30000)"
+    }
+  }
+}
